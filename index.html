@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MJS THE BRAND - Session & Match King</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Montserrat Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;0,900;1,700;1,800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Base typography & deep dark navy-teal radial gradient */
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: radial-gradient(circle at 50% 42%, #0f2d3f 0%, #091d29 45%, #050e15 100%);
+      color: #ffffff;
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Crisp rectangular top header box */
+    .header-box {
+      border: 2px solid #2998e0;
+      background: rgba(8, 28, 42, 0.45);
+      box-shadow: 0 0 18px rgba(41, 152, 224, 0.16), inset 0 0 12px rgba(41, 152, 224, 0.08);
+    }
+
+    /* Circular logo outer glow */
+    .logo-ring {
+      border: 4px solid #1d9bf0;
+      background: radial-gradient(circle at 50% 50%, #0e2c42 0%, #061420 72%, #040d15 100%);
+      box-shadow:
+        0 0 28px rgba(29, 155, 240, 0.42),
+        0 0 60px rgba(29, 155, 240, 0.16),
+        inset 0 0 26px rgba(29, 155, 240, 0.25);
+    }
+
+    /* Glowing cyan-blue CTA button */
+    .cta-btn {
+      background: linear-gradient(90deg, #1a8cd8 0%, #3eb7f5 50%, #249be6 100%);
+      box-shadow:
+        0 0 24px rgba(62, 183, 245, 0.5),
+        0 8px 20px rgba(0, 0, 0, 0.45);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+      animation: pulseGlow 2.4s infinite ease-in-out;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow:
+        0 0 34px rgba(62, 183, 245, 0.78),
+        0 12px 26px rgba(0, 0, 0, 0.55);
+      filter: brightness(1.06);
+      animation-play-state: paused;
+    }
+
+    .cta-btn:active {
+      transform: translateY(-1px) scale(0.99);
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% {
+        box-shadow:
+          0 0 20px rgba(62, 183, 245, 0.45),
+          0 8px 20px rgba(0, 0, 0, 0.45);
+      }
+      50% {
+        box-shadow:
+          0 0 34px rgba(62, 183, 245, 0.78),
+          0 10px 24px rgba(0, 0, 0, 0.5);
+      }
+    }
+
+    /* Subtle floating shimmer for sparkles inside logo */
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+
+    .sparkle {
+      transform-origin: center;
+      animation: twinkle 2.2s infinite ease-in-out;
+    }
+
+    .sparkle-delay-1 { animation-delay: 0.6s; }
+    .sparkle-delay-2 { animation-delay: 1.2s; }
+    .sparkle-delay-3 { animation-delay: 1.8s; }
+
+    /* Subtle divider glow above footer */
+    .footer-glow-line {
+      height: 1px;
+      background: linear-gradient(90deg, rgba(41, 152, 224, 0) 0%, rgba(41, 152, 224, 0.45) 50%, rgba(41, 152, 224, 0) 100%);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#2998e0] selection:text-white">
+
+  <!-- Main vertically centered container -->
+  <main class="flex-1 flex flex-col items-center justify-center w-full px-4 py-8 sm:py-10 text-center">
+
+    <!-- 1. Top Header Box -->
+    <div class="header-box px-7 sm:px-10 py-2.5 sm:py-3 rounded-none mb-5 sm:mb-6">
+      <h1 class="text-xl sm:text-3xl font-black tracking-[0.06em] text-white uppercase leading-none">
+        MJS THE BRAND
+      </h1>
+    </div>
+
+    <!-- 2. Live Working Countdown Timer -->
+    <div class="flex items-start justify-center gap-2 sm:gap-4 mb-2" aria-label="Countdown Timer">
+      <!-- Days -->
+      <div class="flex flex-col items-center min-w-[46px] sm:min-w-[60px]">
+        <span id="days" class="text-2xl sm:text-4xl font-extrabold tracking-wide leading-none tabular-nums">00</span>
+        <span class="text-[9px] sm:text-[11px] font-bold tracking-widest text-slate-300 mt-1.5 uppercase">DAYS</span>
+      </div>
+
+      <span class="text-xl sm:text-3xl font-extrabold leading-none text-white mt-0.5">:</span>
+
+      <!-- Hours -->
+      <div class="flex flex-col items-center min-w-[46px] sm:min-w-[60px]">
+        <span id="hours" class="text-2xl sm:text-4xl font-extrabold tracking-wide leading-none tabular-nums">00</span>
+        <span class="text-[9px] sm:text-[11px] font-bold tracking-widest text-slate-300 mt-1.5 uppercase">HOURS</span>
+      </div>
+
+      <span class="text-xl sm:text-3xl font-extrabold leading-none text-white mt-0.5">:</span>
+
+      <!-- Minutes -->
+      <div class="flex flex-col items-center min-w-[46px] sm:min-w-[60px]">
+        <span id="minutes" class="text-2xl sm:text-4xl font-extrabold tracking-wide leading-none tabular-nums">00</span>
+        <span class="text-[9px] sm:text-[11px] font-bold tracking-widest text-slate-300 mt-1.5 uppercase">MINUTES</span>
+      </div>
+
+      <span class="text-xl sm:text-3xl font-extrabold leading-none text-white mt-0.5">:</span>
+
+      <!-- Seconds -->
+      <div class="flex flex-col items-center min-w-[46px] sm:min-w-[60px]">
+        <span id="seconds" class="text-2xl sm:text-4xl font-extrabold tracking-wide leading-none tabular-nums text-white">05</span>
+        <span class="text-[9px] sm:text-[11px] font-bold tracking-widest text-slate-300 mt-1.5 uppercase">SECONDS</span>
+      </div>
+    </div>
+
+    <!-- 3. Tagline -->
+    <p class="text-base sm:text-xl font-extrabold italic tracking-wide text-white mb-5 sm:mb-7 drop-shadow">
+      Session &amp; Match King
+    </p>
+
+    <!-- 4. Center Circular Logo Badge (Custom SVG Emblem) -->
+    <div class="logo-ring relative w-52 h-52 sm:w-64 sm:h-64 rounded-full flex items-center justify-center overflow-hidden mb-7 sm:mb-8">
+      <svg viewBox="0 0 320 320" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MJS The Brand Cricket Logo">
+        <defs>
+          <radialGradient id="goldGlow" cx="50%" cy="52%" r="48%">
+            <stop offset="0%" stop-color="#ffaa2b" stop-opacity="0.45" />
+            <stop offset="55%" stop-color="#f59e0b" stop-opacity="0.12" />
+            <stop offset="100%" stop-color="#050e15" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="goldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#fff4c4" />
+            <stop offset="45%" stop-color="#f5c84c" />
+            <stop offset="100%" stop-color="#c47a12" />
+          </linearGradient>
+          <linearGradient id="batWood" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ffe8a3" />
+            <stop offset="50%" stop-color="#e39d28" />
+            <stop offset="100%" stop-color="#8c5008" />
+          </linearGradient>
+          <linearGradient id="shieldBg" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#0f344d" />
+            <stop offset="65%" stop-color="#071a29" />
+            <stop offset="100%" stop-color="#2b1704" />
+          </linearGradient>
+          <filter id="textShadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000000" flood-opacity="0.85" />
+          </filter>
+        </defs>
+
+        <!-- Ambient Golden Radial Glow -->
+        <circle cx="160" cy="165" r="145" fill="url(#goldGlow)" />
+
+        <!-- Subtle Orbit Rings -->
+        <ellipse cx="160" cy="170" rx="118" ry="42" fill="none" stroke="#f5c84c" stroke-width="1.4" stroke-opacity="0.45" transform="rotate(-18 160 170)" />
+        <ellipse cx="160" cy="170" rx="112" ry="38" fill="none" stroke="#f59e0b" stroke-width="1.2" stroke-opacity="0.4" transform="rotate(20 160 170)" />
+
+        <!-- Center Cricket Stumps -->
+        <g transform="translate(160, 120)">
+          <!-- Middle Stump -->
+          <rect x="-5" y="-68" width="10" height="82" rx="3" fill="url(#batWood)" />
+          <!-- Left Stump -->
+          <rect x="-26" y="-56" width="9" height="76" rx="3" fill="url(#batWood)" transform="rotate(-10 -22 -18)" />
+          <!-- Right Stump -->
+          <rect x="17" y="-56" width="9" height="76" rx="3" fill="url(#batWood)" transform="rotate(10 22 -18)" />
+          <!-- Bails -->
+          <rect x="-20" y="-71" width="16" height="4" rx="2" fill="#fff1b8" transform="rotate(-6 -12 -69)" />
+          <rect x="4" y="-71" width="16" height="4" rx="2" fill="#fff1b8" transform="rotate(6 12 -69)" />
+        </g>
+
+        <!-- Crossed Cricket Bats -->
+        <g>
+          <!-- Left-to-Right Bat -->
+          <g transform="translate(160, 165) rotate(-32)">
+            <rect x="-6" y="-110" width="12" height="52" rx="4" fill="#d97706" stroke="#fff1b8" stroke-width="1.5" />
+            <rect x="-15" y="-58" width="30" height="145" rx="6" fill="url(#batWood)" stroke="#613303" stroke-width="1.5" />
+            <line x1="0" y1="-58" x2="0" y2="85" stroke="#fff5cc" stroke-width="1.2" stroke-opacity="0.55" />
+          </g>
+          <!-- Right-to-Left Bat -->
+          <g transform="translate(160, 165) rotate(32)">
+            <rect x="-6" y="-110" width="12" height="52" rx="4" fill="#d97706" stroke="#fff1b8" stroke-width="1.5" />
+            <rect x="-15" y="-58" width="30" height="145" rx="6" fill="url(#batWood)" stroke="#613303" stroke-width="1.5" />
+            <line x1="0" y1="-58" x2="0" y2="85" stroke="#fff5cc" stroke-width="1.2" stroke-opacity="0.55" />
+          </g>
+        </g>
+
+        <!-- Golden Cricket Ball (top-left accent) -->
+        <circle cx="116" cy="128" r="15" fill="url(#batWood)" stroke="#fff4c4" stroke-width="1.2" />
+        <path d="M106 118 Q116 128 126 138" fill="none" stroke="#78350f" stroke-width="1.8" stroke-dasharray="3,2" />
+
+        <!-- Center Diamond Shield -->
+        <path d="M160 88 L236 168 L160 256 L84 168 Z" fill="url(#shieldBg)" stroke="url(#goldGrad)" stroke-width="4" />
+        <path d="M160 98 L226 168 L160 245 L94 168 Z" fill="none" stroke="#2998e0" stroke-width="1.4" stroke-opacity="0.55" />
+
+        <!-- Bottom Flame / Highlight Horizon -->
+        <ellipse cx="160" cy="262" rx="75" ry="6" fill="#ff9e1b" opacity="0.65" />
+        <ellipse cx="160" cy="262" rx="40" ry="3" fill="#fff2b2" opacity="0.9" />
+
+        <!-- Main Bold Stylized Text: MJS -->
+        <text x="160" y="191" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="68" letter-spacing="2" fill="url(#goldGrad)" stroke="#ffffff" stroke-width="1.8" filter="url(#textShadow)">
+          MJS
+        </text>
+
+        <!-- Subtitle: THE BRAND -->
+        <text x="160" y="216" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="13.5" letter-spacing="2.2" fill="#ffe799">
+          THE BRAND
+        </text>
+
+        <!-- Small Gold Crown Icon -->
+        <path d="M150 227 L154 235 L160 229 L166 235 L170 227 L168 238 L152 238 Z" fill="#f5c84c" />
+
+        <!-- Sparkles -->
+        <g class="sparkle" fill="#fff4c4">
+          <circle cx="82" cy="112" r="2.8" />
+          <circle cx="238" cy="108" r="2.5" />
+        </g>
+        <g class="sparkle sparkle-delay-1" fill="#f5c84c">
+          <circle cx="68" cy="186" r="2.4" />
+          <circle cx="252" cy="176" r="2.8" />
+        </g>
+        <g class="sparkle sparkle-delay-2" fill="#ffffff">
+          <circle cx="118" cy="72" r="2" />
+          <circle cx="204" cy="76" r="2.2" />
+        </g>
+        <g class="sparkle sparkle-delay-3" fill="#3eb7f5">
+          <circle cx="96" cy="236" r="2.4" />
+          <circle cx="226" cy="234" r="2.4" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- 5. Glowing Call-to-Action Button -->
+    <a
+      href="https://t.me/+i4APM8FNH5FhYzM1"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="cta-btn inline-flex items-center justify-center gap-3 w-full max-w-[340px] sm:max-w-[440px] px-6 sm:px-8 py-4 rounded-xl text-white font-extrabold text-sm sm:text-lg tracking-wider uppercase mb-6 sm:mb-7"
+    >
+      <!-- Telegram Paper-Plane Icon -->
+      <svg class="w-5 h-5 sm:w-6 sm:h-6 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M21.944 4.252a1.25 1.25 0 0 0-1.36-.187L2.68 11.49a1.25 1.25 0 0 0 .104 2.345l4.41 1.38 1.72 5.44a1.25 1.25 0 0 0 2.09.497l2.58-2.61 4.66 3.43a1.25 1.25 0 0 0 1.96-.76l2.9-15.46a1.25 1.25 0 0 0-1.16-1.5zm-4.12 3.74-7.68 6.96a.75.75 0 0 0-.22.39l-.58 2.81-1.08-3.42a.75.75 0 0 1 .33-.87l9.23-5.87z"/>
+      </svg>
+      <span>JOIN OUR TELEGRAM CHANNEL</span>
+    </a>
+
+    <!-- 6. Highlight Text below the button -->
+    <div class="space-y-1.5 text-sm sm:text-base font-extrabold tracking-wide text-white px-2">
+      <p>Back To Back Match P@ss In Ipl 2026</p>
+      <p>6 Over 10 Over Session P@ss</p>
+    </div>
+
+  </main>
+
+  <!-- Subtle glowing divider line -->
+  <div class="footer-glow-line w-full"></div>
+
+  <!-- 7. Footer Strip -->
+  <footer class="w-full bg-[#04090e] py-4 px-4 text-center">
+    <p class="text-xs sm:text-sm font-bold text-white tracking-wide">
+      This Ad Promoted By
+      <span class="text-[#f5c84c]">Adslify Agency</span>
+      <span class="mx-1.5 text-slate-400">|</span>
+      <a
+        href="https://t.me/+i4APM8FNH5FhYzM1"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-[#2998e0] hover:text-[#5cc2ff] hover:underline transition-colors"
+      >
+        Follow Us
+      </a>
+    </p>
+  </footer>
+
+  <!-- Live Countdown Script (loops continuously without forcing auto-redirect) -->
+  <script>
+    (function () {
+      let remainingSeconds = 5;
+      const daysEl = document.getElementById('days');
+      const hoursEl = document.getElementById('hours');
+      const minutesEl = document.getElementById('minutes');
+      const secondsEl = document.getElementById('seconds');
+
+      function pad(num) {
+        return String(num).padStart(2, '0');
+      }
+
+      function renderTimer() {
+        daysEl.textContent = '00';
+        hoursEl.textContent = '00';
+        minutesEl.textContent = '00';
+        secondsEl.textContent = pad(remainingSeconds);
+      }
+
+      renderTimer();
+
+      setInterval(function () {
+        remainingSeconds--;
+        if (remainingSeconds < 0) {
+          remainingSeconds = 5;
+        }
+        renderTimer();
+      }, 1000);
+    })();
+  </script>
+</body>
+</html>
